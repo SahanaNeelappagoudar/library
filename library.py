@@ -1,41 +1,29 @@
 import sys
 
-def format_book_details(book_id, title, author, year):
+def library_book_details(book_id=None, title=None, author=None, year=None):
     """
-    Returns a formatted string containing library book details.
+    Returns a formatted string of book details.
+    If any argument is None, prompt the user for input.
     """
-    return (
-        f"Book ID: {book_id}\n"
-        f"Book Title: {title}\n"
-        f"Author Name: {author}\n"
-        f"Year of Publication: {year}"
-    )
+    if book_id is None:
+        book_id = input("Enter Book ID: ")
+    if title is None:
+        title = input("Enter Book Title: ")
+    if author is None:
+        author = input("Enter Author Name: ")
+    if year is None:
+        year = input("Enter Year of Publication: ")
+    
+    return f"Book ID: {book_id}\nBook Title: {title}\nAuthor Name: {author}\nYear of Publication: {year}"
 
-def get_book_details():
-    """
-    Determines whether to use command-line arguments or interactive input.
-    """
-    if len(sys.argv) == 5:
-        # Take details from command-line arguments
-        book_id = sys.argv[1]
-        title = sys.argv[2]
-        author = sys.argv[3]
-        year = sys.argv[4]
-    else:
-        # Take details from user input
-        print("Enter Library Book Details:")
-        book_id = input("Book ID: ")
-        title = input("Book Title: ")
-        author = input("Author Name: ")
-        year = input("Year of Publication: ")
-
-    return book_id, title, author, year
-
-def main():
-    book_id, title, author, year = get_book_details()
-    formatted_details = format_book_details(book_id, title, author, year)
-    print("\nFormatted Book Details:")
-    print(formatted_details)
 
 if __name__ == "__main__":
-    main()
+    # Read arguments from command line
+    args = sys.argv[1:]  # skip script name
+    # Assign arguments if passed, else None
+    book_id = args[0] if len(args) > 0 else None
+    title = args[1] if len(args) > 1 else None
+    author = args[2] if len(args) > 2 else None
+    year = args[3] if len(args) > 3 else None
+
+    print(library_book_details(book_id, title, author, year))

@@ -1,18 +1,6 @@
-from library import format_book_details
+from library import library_book_details
 
-def test_format_book_details():
-    result = format_book_details(
-        book_id="102",
-        title="To Kill a Mockingbird",
-        author="Harper Lee",
-        year="1960"
-    )
-
-    expected_output = (
-        "Book ID: 102\n"
-        "Book Title: To Kill a Mockingbird\n"
-        "Author Name: Harper Lee\n"
-        "Year of Publication: 1960"
-    )
-
-    assert result == expected_output
+def test_library_book_details_with_arguments():
+    result = library_book_details("B001", "Python Programming", "John Doe", "2023")
+    expected = "Book ID: B001\nBook Title: Python Programming\nAuthor Name: John Doe\nYear of Publication: 2023"
+    assert result == expected
